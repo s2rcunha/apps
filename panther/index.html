@@ -37,7 +37,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1
 .stat b{font:800 22px "Saira Condensed",sans-serif;white-space:nowrap}
 .stat span{font-size:11px;color:#c9c6bf;white-space:nowrap}
 #temp{width:clamp(90px,18vw,180px)}
-#temp .bar{height:10px;border-radius:5px;background:#ffffff22;overflow:hidden;margin-top:3px}
+#temp .bar{align-self:stretch;width:100%;height:10px;border-radius:5px;background:#ffffff22;overflow:hidden;margin-top:3px}
 #temp .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cb371,#f2b705,#c8102e)}
 #radar{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));width:96px;height:96px;border-radius:50%;background:#121417c0;border:2px solid #ffffff33}
 #modeL{top:calc(112px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));font:800 15px "Saira Condensed",sans-serif;background:var(--yel);color:#121417;padding:2px 8px;border-radius:4px;text-shadow:none}
@@ -86,7 +86,7 @@ h1 em{font-style:normal;color:var(--yel)}
   <div class="stat"><b id="sScore">0</b><span>pontos</span></div>
   <div class="stat"><b id="sLvl">1</b><span>nível</span></div>
   <div class="stat"><b id="sFires">0</b><span>focos</span></div>
-  <div class="stat" id="temp"><span>temperatura da Terra</span><div class="bar"><i id="sTemp"></i></div></div>
+  <div class="stat" id="temp"><b id="sTempN">0%</b><span>temperatura da Terra</span><div class="bar"><i id="sTemp"></i></div></div>
 </div>
 <div class="hud" id="toast"></div>
 <button class="btn" id="bTf" aria-label="Transformar">TRANSFOR<br>MAR</button>
@@ -504,7 +504,7 @@ renderer.setAnimationLoop(()=>{
   const us=renderer.domElement.height*.9;for(const ps of[water,flames,smoke,steam])ps.mat.uniforms.uScale.value=us;
   engineUpdate();
   // HUD
-  if(playing){$('sScore').textContent=score;$('sLvl').textContent=level;$('sFires').textContent=fires.length;$('sTemp').style.width=temp+'%';drawRadar()}
+  if(playing){$('sScore').textContent=score;$('sLvl').textContent=level;$('sFires').textContent=fires.length;$('sTemp').style.width=temp+'%';const tn=$('sTempN');tn.textContent=Math.floor(temp)+'%';tn.style.color=temp>75?'#ff5a4f':temp>45?'#f2b705':'#f4f1ea';drawRadar()}
   renderer.render(scene,camera);
 });
 // radar
