@@ -6,8 +6,12 @@
 <meta name="theme-color" content="#121417">
 <meta name="description" content="Focos de incêndio por toda a Terra: dirija o Panther e transforme em robô para apagar o fogo.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icons/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Panther">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Panther: Terra em Chamas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,7 +107,8 @@ h1 em{font-style:normal;color:var(--yel)}
     <div><b>Polegar direito</b>Arraste para mirar. O jato sai enquanto você segura e a mira gruda no fogo mais perto.</div>
     <div><b>Botão amarelo</b>Caminhão é rápido, com canhão no teto. Robô é lento, com jato forte e longo.</div>
   </div>
-  <button class="go" id="bStart" disabled>Carregando…</button>
+  <button class="go" id="bStart" disabled>Carregando…</button><button class="go sec" id="bInstall" hidden>Instalar o jogo</button>
+  <p class="small" id="iosHint" hidden>No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
   <p class="small" id="rot">Dica: jogue com o celular deitado.</p>
   <p class="small" id="best"></p>
   <p class="small">No computador: WASD move, o mouse mira, clique segurado joga água, Espaço transforma.</p>
@@ -518,6 +523,14 @@ function drawRadar(){const W=192,c=W/2,sc=c/120;rc.clearRect(0,0,W,W);rc.save();
     rc.fillStyle='#ff3b30';rc.beginPath();rc.arc(c+x,c+y,7*pl,0,6.29);rc.fill();rc.fillStyle='#ffd36b';rc.beginPath();rc.arc(c+x,c+y,3,0,6.29);rc.fill()}
   rc.translate(c,c);rc.rotate(camYaw-P.h);rc.fillStyle='#f2b705';rc.beginPath();rc.moveTo(0,-11);rc.lineTo(8,9);rc.lineTo(-8,9);rc.closePath();rc.fill();rc.restore()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')togglePause()});
+// ---------------- PWA: modo offline e instalação ----------------
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let installEv=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(!standalone)$('bInstall').hidden=false});
+$('bInstall').addEventListener('click',async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$('bInstall').hidden=true});
+addEventListener('appinstalled',()=>{$('bInstall').hidden=true;toast('JOGO INSTALADO!')});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&location.protocol==='https:')$('iosHint').hidden=false;
 }
 </script>
 </body>

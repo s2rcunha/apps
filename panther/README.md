@@ -13,7 +13,8 @@ Não deixe a **temperatura da Terra** chegar a 100%.
 ## Estrutura
 ```
 index.html                 o jogo (three.js via CDN jsDelivr)
-manifest.webmanifest       permite "Adicionar à tela inicial" no celular
+manifest.webmanifest       dados do app (nome, ícones, tela cheia na horizontal)
+sw.js                      service worker: instalação e jogo offline
 assets/models/             modelo 3D do Panther (GLB)
 assets/audio/              músicas e efeitos sonoros
 assets/icons/              ícones do app
@@ -24,6 +25,15 @@ assets/icons/              ícones do app
 1. Envie todos os arquivos desta pasta para a raiz de um repositório (ex.: `panther-terra-em-chamas`).
 2. No GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, pasta `/ (root)`.
 3. Em 1–2 minutos o jogo fica em `https://SEU-USUARIO.github.io/panther-terra-em-chamas/`.
+
+## Instalar como app (PWA)
+- **Android / computador (Chrome, Edge):** na tela inicial do jogo aparece o botão **Instalar o jogo** (ou use o menu do navegador → *Instalar app*).
+- **iPhone (Safari):** Compartilhar → *Adicionar à Tela de Início*.
+
+Depois de aberto uma vez com internet, o jogo funciona **offline**.
+
+### Publicando uma atualização
+Ao mudar qualquer arquivo, abra `sw.js` e aumente `VERSION` (ex.: `'v1'` → `'v2'`). Assim o celular de quem já instalou baixa os arquivos novos.
 
 ## Rodar localmente
 ```
