@@ -1,11 +1,11 @@
 // Service worker do Panther: Terra em Chamas
 // Ao publicar uma versão nova, aumente o número em VERSION para os jogadores receberem os arquivos novos.
-const VERSION = 'v2';
+const VERSION = 'v4';
 const CACHE = 'panther-' + VERSION;
 const CDN = 'panther-cdn-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './assets/models/panther_transformer.glb',
+  './assets/models/panther_lite.glb', './assets/models/house_model.glb', './assets/models/airplane_model.glb',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/icon-maskable-512.png', './assets/icons/apple-touch-icon.png', './assets/icons/favicon-48.png',
   './assets/audio/intro.mp3', './assets/audio/end-music.mp3', './assets/audio/points.mp3', './assets/audio/alarm.mp3',
   './assets/audio/engine.mp3', './assets/audio/transform.mp3', './assets/audio/gameover.mp3',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  // arquivos do jogo (modelo, sons, ícones): cache primeiro
+  // arquivos do jogo (modelo, sons, ícones): cache primeiro; o modelo completo (qualidade Alta) entra no cache na primeira vez que for usado
   if (url.origin === self.location.origin) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
       if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
