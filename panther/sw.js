@@ -1,6 +1,6 @@
 // Service worker do Panther: Terra em Chamas
 // Ao publicar uma versão nova, aumente o número em VERSION para os jogadores receberem os arquivos novos.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'panther-' + VERSION;
 const CDN = 'panther-cdn-' + VERSION;
 const CORE = [

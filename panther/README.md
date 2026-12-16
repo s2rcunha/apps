@@ -20,6 +20,17 @@ Não deixe a **temperatura da Terra** chegar a 100%.
 - **Missões do dia:** três missões novas por dia que dão créditos.
 - **Configurações:** volume da música e dos efeitos, sensibilidade da mira, modo canhoto e qualidade gráfica.
 
+## Multijogador (competição no celular)
+- Toque em **Multijogador**, escolha nome e cor do Panther.
+- Um jogador toca em **Criar partida**: aparece um código de 5 letras e um QR code.
+- Os outros tocam em **Multijogador → Entrar numa partida** e digitam o código, ou leem o QR code com a câmera.
+- Até **6 jogadores**, Android e iPhone juntos. A partida dura **5 minutos** e ganha quem fizer mais pontos.
+- Os pontos de cada foco são divididos pela quantidade de água que cada um jogou, com um bônus para quem apagar por último.
+- O celular de quem criou a partida comanda o jogo (focos, vento, chuva e placar). Se ele sair, a partida acaba.
+- A conexão é direta entre os celulares (WebRTC, pela biblioteca PeerJS). A internet só é usada para os celulares se acharem; no mesmo Wi-Fi os dados passam direto entre eles.
+- No multijogador as melhorias compradas ficam desligadas, para todos jogarem iguais. Não há pausa, resgate de pessoas nem queda de avião.
+- Se alguma rede bloquear a conexão direta (algumas redes de empresa ou 4G com bloqueio), tente todos no mesmo Wi-Fi.
+
 ## Estrutura
 ```
 index.html                 o jogo (three.js via CDN jsDelivr)
